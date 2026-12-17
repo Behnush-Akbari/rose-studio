@@ -1,0 +1,7 @@
+services:
+  rose-studio:
+    build: .
+    container_name: rose-nail-studio
+    ports:
+      - "80:80"
+    restart: unless-stopped
