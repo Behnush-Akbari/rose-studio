@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل ادمین | استودیو ناخن رُز</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor bg-decor-1"></div>
+  <div class="bg-decor bg-decor-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">👩‍🎨</span>
+      <div>
+        <h1>پنل ادمین استودیو رُز</h1>
+        <p>مدیریت نمونه کارها، مشتری‌ها و وقت‌های خالی</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="themeToggleBtn" class="btn-icon" type="button" aria-label="تغییر تم" title="تغییر تم">🌙</button>
+      <button id="adminLogoutBtn" class="btn-ghost hidden" type="button">خروج از ادمین</button>
+      <a href="index.html" class="btn-outline" style="text-decoration:none;">← بازگشت به سایت</a>
+    </div>
+  </header>
+
+  <!-- Admin Login Gate -->
+  <section id="adminLoginCard" class="card" style="max-width:420px;margin:40px auto;">
+    <div class="section-title">
+      <span class="step-num">🔐</span>
+      <h3>ورود به پنل مدیریت ناخن‌کار</h3>
+    </div>
+    <form id="adminLoginForm" class="booking-form" style="margin-top:0;">
+      <div class="input-group">
+        <label for="adminUser">نام کاربری</label>
+        <input id="adminUser" type="text" placeholder="admin" required />
+      </div>
+      <div class="input-group">
+        <label for="adminPass">رمز عبور</label>
+        <input id="adminPass" type="password" placeholder="رمز عبور" required />
+      </div>
+      <button class="btn-primary" type="submit">ورود به پنل ادمین</button>
+    </form>
+  </section>
+
+  <main id="adminMainContent" class="admin-grid hidden">
+    <!-- Left: Portfolio Manager -->
+    <section class="card">
+      <div class="section-title">
+        <span class="step-num">۱</span>
+        <h3>افزودن / حذف نمونه کارها</h3>
+      </div>
+
+      <form id="addPortfolioForm" class="booking-form" style="margin-top:0;margin-bottom:20px;">
+        <div class="input-group">
+          <label for="pfTitle">عنوان نمونه کار</label>
+          <input id="pfTitle" type="text" placeholder="مثلاً: فرنچ قرمز قلبی" required />
+        </div>
+        <div class="input-group">
+          <label for="pfDesc">توضیح کوتاه</label>
+          <input id="pfDesc" type="text" placeholder="مثلاً: قابل اجرا با رنگ‌های پاستلی" />
+        </div>
+        <div class="input-group">
+          <label for="pfImageFile">ارسال عکس نمونه کار (اختیاری)</label>
+          <input id="pfImageFile" type="file" accept="image/*" />
+        </div>
+        <button class="btn-primary" type="submit">افزودن نمونه کار ✨</button>
+      </form>
+
+      <div id="adminPortfolioList" class="bookings-list"></div>
+    </section>
+
+    <!-- Right: Bookings & Slots Manager -->
+    <section class="card">
+      <div class="section-title">
+        <span class="step-num">۲</span>
+        <h3>مدیریت مشتری‌ها و وقت‌های خالی</h3>
+      </div>
+
+      <div class="artist-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-label">کل رزروها</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statPending">0</span>
+          <span class="stat-label">در انتظار تایید</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statConfirmed">0</span>
+          <span class="stat-label">تایید شده</span>
+        </div>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="bookingsTab" type="button">لیست رزروها</button>
+        <button class="tab-btn" data-tab="manualTab" type="button">ثبت نوبت دستی</button>
+        <button class="tab-btn" data-tab="slotsTab" type="button">روز و ساعت‌ها</button>
+        <button class="tab-btn" data-tab="optionsTab" type="button">رنگ، مدل و خدمات</button>
+        <button class="tab-btn" data-tab="profileTab" type="button">پروفایل من</button>
+      </div>
+
+      <div id="bookingsTab" class="tab-content active">
+        <div id="sourceFilterBar" class="pill-grid" style="margin-bottom:14px;"></div>
+        <div id="bookingsList" class="bookings-list"></div>
+      </div>
+
+      <div id="manualTab" class="tab-content">
+        <form id="manualBookingForm" class="booking-form" style="margin-top:0;">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="manualName">نام مشتری</label>
+              <input id="manualName" type="text" placeholder="مثلاً: مهسا کریمی" required />
+            </div>
+            <div class="input-group">
+              <label for="manualPhone">شماره تماس</label>
+              <input id="manualPhone" type="tel" placeholder="0912..." required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="manualSource">نحوه رزرو</label>
+              <select id="manualSource" style="padding:10px 12px;border-radius:12px;border:1.5px solid var(--pink-100);background:var(--bg-card);color:var(--text-dark);font-family:inherit;">
+                <option value="اینستاگرام">اینستاگرام</option>
+                <option value="تلگرام">تلگرام</option>
+                <option value="تماس">تماس تلفنی</option>
+                <option value="پیامک">پیامک</option>
+                <option value="حضوری">حضوری</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="manualDay">روز</label>
+              <select id="manualDay" style="padding:10px 12px;border-radius:12px;border:1.5px solid var(--pink-100);background:var(--bg-card);color:var(--text-dark);font-family:inherit;"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="manualTime">ساعت</label>
+              <select id="manualTime" style="padding:10px 12px;border-radius:12px;border:1.5px solid var(--pink-100);background:var(--bg-card);color:var(--text-dark);font-family:inherit;"></select>
+            </div>
+            <div class="input-group">
+              <label for="manualNote">توضیحات</label>
+              <input id="manualNote" type="text" placeholder="مثلاً: کاشت اولیه" />
+            </div>
+          </div>
+          <button class="btn-primary" type="submit">ثبت نوبت و پر کردن ساعت ✅</button>
+        </form>
+      </div>
+
+      <div id="slotsTab" class="tab-content">
+        <div class="slot-manager-controls" style="border-bottom:1px solid var(--pink-100);padding-bottom:12px;">
+          <input id="newDayLabel" type="text" placeholder="نام روز (مثلاً چهارشنبه)" />
+          <input id="newDayDate" type="text" placeholder="تاریخ (مثلاً ۳۰ آذر)" />
+          <button id="addDayBtn" class="btn-primary btn-sm" type="button">افزودن روز</button>
+          <button id="deleteDayBtn" class="btn-delete" type="button">حذف روز انتخابی</button>
+        </div>
+        <div class="slot-manager-controls">
+          <select id="manageDaySelect"></select>
+          <input id="newSlotInput" type="text" placeholder="ساعت جدید (مثلاً 19:30)" />
+          <button id="addSlotBtn" class="btn-primary btn-sm" type="button">افزودن ساعت</button>
+        </div>
+        <div id="manageSlotsList" class="manage-slots-list"></div>
+      </div>
+
+      <div id="optionsTab" class="tab-content">
+        <div class="control-group">
+          <label class="control-label">خدمات دست (تومان)</label>
+          <div class="slot-manager-controls">
+            <input id="newHandServiceName" type="text" placeholder="نام خدمت دست" />
+            <input id="newHandServicePrice" type="number" placeholder="قیمت (تومان)" style="width:130px;" />
+            <button id="addHandServiceBtn" class="btn-primary btn-sm" type="button">افزودن</button>
+          </div>
+          <div id="manageHandServicesList" class="manage-slots-list"></div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">خدمات پا (تومان)</label>
+          <div class="slot-manager-controls">
+            <input id="newFootServiceName" type="text" placeholder="نام خدمت پا" />
+            <input id="newFootServicePrice" type="number" placeholder="قیمت (تومان)" style="width:130px;" />
+            <button id="addFootServiceBtn" class="btn-primary btn-sm" type="button">افزودن</button>
+          </div>
+          <div id="manageFootServicesList" class="manage-slots-list"></div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">رنگ‌های لاک (تومان)</label>
+          <div class="slot-manager-controls">
+            <input id="newColorName" type="text" placeholder="نام رنگ" />
+            <input id="newColorPrice" type="number" placeholder="قیمت اضافه" style="width:120px;" />
+            <input id="newColorHex" type="color" value="#ff5c97" style="width:48px;height:38px;padding:2px;cursor:pointer;" />
+            <button id="addColorBtn" class="btn-primary btn-sm" type="button">افزودن رنگ</button>
+          </div>
+          <div id="manageColorsList" class="manage-slots-list"></div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">مدل و طراحی‌ها (تومان)</label>
+          <div class="slot-manager-controls">
+            <input id="newStyleName" type="text" placeholder="نام مدل (مثلاً فرنچ)" />
+            <input id="newStylePrice" type="number" placeholder="قیمت اضافه" style="width:120px;" />
+            <button id="addStyleBtn" class="btn-primary btn-sm" type="button">افزودن مدل</button>
+          </div>
+          <div id="manageStylesList" class="manage-slots-list"></div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">فرم ناخن‌ها (تومان)</label>
+          <div class="slot-manager-controls">
+            <input id="newShapeName" type="text" placeholder="نام فرم" />
+            <input id="newShapePrice" type="number" placeholder="قیمت اضافه" style="width:120px;" />
+            <button id="addShapeBtn" class="btn-primary btn-sm" type="button">افزودن فرم</button>
+          </div>
+          <div id="manageShapesList" class="manage-slots-list"></div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">قد ناخن (تومان)</label>
+          <div class="slot-manager-controls">
+            <input id="newLengthName" type="text" placeholder="نام قد (مثلاً خیلی بلند)" />
+            <input id="newLengthPrice" type="number" placeholder="قیمت اضافه (۰ = رایگان)" style="width:140px;" />
+            <button id="addLengthBtn" class="btn-primary btn-sm" type="button">افزودن قد</button>
+          </div>
+          <div id="manageLengthsList" class="manage-slots-list"></div>
+        </div>
+
+        <div class="control-group" style="border-top:1px solid var(--pink-100);padding-top:14px;">
+          <label class="control-label">کدهای تخفیف</label>
+          <div class="slot-manager-controls">
+            <input id="newDiscountCode" type="text" placeholder="کد تخفیف" />
+            <input id="newDiscountPercent" type="number" min="1" max="100" placeholder="درصد تخفیف" style="width:120px;" />
+            <button id="addDiscountBtn" class="btn-primary btn-sm" type="button">افزودن کد</button>
+          </div>
+          <div id="manageDiscountsList" class="manage-slots-list"></div>
+        </div>
+        <div class="control-group" style="border-top:1px solid var(--pink-100);padding-top:14px;">
+          <label class="control-label">تغییر رمز عبور پنل ادمین 🔐</label>
+          <div class="slot-manager-controls">
+            <input id="newAdminPass" type="password" placeholder="رمز عبور جدید" />
+            <button id="changeAdminPassBtn" class="btn-primary btn-sm" type="button">تغییر رمز</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="profileTab" class="tab-content">
+        <form id="artistProfileForm" class="booking-form" style="margin-top:0;">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="profEditName">نام ناخن‌کار / سالن</label>
+              <input id="profEditName" type="text" placeholder="نام شما" required />
+            </div>
+            <div class="input-group">
+              <label for="profEditPhone">شماره تماس</label>
+              <input id="profEditPhone" type="tel" placeholder="0912..." />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label for="profEditInsta">آیدی یا لینک اینستاگرام</label>
+              <input id="profEditInsta" type="text" placeholder="rose.nail.studio" />
+            </div>
+            <div class="input-group">
+              <label for="profEditTele">آیدی تلگرام</label>
+              <input id="profEditTele" type="text" placeholder="rose_nail_studio" />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="profEditBio">توضیح کوتاه (بیو)</label>
+            <input id="profEditBio" type="text" placeholder="طراحی و کاشت تخصصی ناخن" />
+          </div>
+          <div class="input-group">
+            <label for="profEditAddress">آدرس سالن</label>
+            <input id="profEditAddress" type="text" placeholder="آدرس دقیق سالن" />
+          </div>
+          <div class="input-group">
+            <label for="profEditAvatar">عکس پروفایل (اختیاری)</label>
+            <input id="profEditAvatar" type="file" accept="image/*" />
+          </div>
+          <button class="btn-primary" type="submit">ذخیره پروفایل ناخن‌کار ✨</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="admin.js"></script>
+</body>
+</html>

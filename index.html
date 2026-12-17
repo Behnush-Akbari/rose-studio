@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استودیو ناخن رُز | رزرو آنلاین و طراحی زنده ناخن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-decor bg-decor-1"></div>
+  <div class="bg-decor bg-decor-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">✨</span>
+      <div>
+        <h1>استودیو ناخن رُز</h1>
+        <p>طراحی زنده ناخن و رزرو آنلاین نوبت</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="themeToggleBtn" class="btn-icon" type="button" aria-label="تغییر تم" title="تغییر تم">
+        🌙
+      </button>
+      <button id="artistProfileBtn" class="btn-outline" type="button">
+        <span>💅</span>
+        پروفایل ناخن‌کار
+      </button>
+      <button id="clientPanelBtn" class="btn-outline" type="button">
+        <span>👤</span>
+        <span id="clientPanelBtnText">ورود / پنل مشتری</span>
+      </button>
+      <a href="admin.html" class="btn-outline" style="text-decoration:none;">
+        <span>👩‍🎨</span>
+        پنل ادمین
+        <span id="pendingCountBadge" class="badge-pill hidden">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="studio-container">
+    <!-- Left/Main: Interactive Hand Preview -->
+    <section class="hand-stage card">
+      <div class="stage-header">
+        <div>
+          <span class="chip">پیش‌نمایش زنده</span>
+          <h2>دست خودت رو اینجا ببین!</h2>
+        </div>
+        <button id="resetNailsBtn" class="btn-ghost" type="button">بازگشت به حالت نچرال</button>
+      </div>
+
+      <div class="hand-canvas-wrap">
+        <svg id="handSvg" viewBox="0 0 420 500" class="hand-svg" aria-label="پیش‌نمایش دست و ناخن">
+          <defs>
+            <!-- Skin gradient -->
+            <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde2d4" />
+              <stop offset="55%" stop-color="#f7cbb7" />
+              <stop offset="100%" stop-color="#ebb49b" />
+            </linearGradient>
+            <linearGradient id="skinShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e5a78b" stop-opacity="0.35" />
+              <stop offset="100%" stop-color="#d48d70" stop-opacity="0.05" />
+            </linearGradient>
+            <!-- Glossy highlight -->
+            <linearGradient id="glossGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.15" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <!-- Ombre gradient (updated dynamically by JS) -->
+            <linearGradient id="ombreGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop id="ombreStop1" offset="0%" stop-color="#ffffff" />
+              <stop id="ombreStop2" offset="100%" stop-color="#f7d6df" />
+            </linearGradient>
+            <!-- Glitter pattern -->
+            <pattern id="glitterPattern" width="16" height="16" patternUnits="userSpaceOnUse">
+              <circle cx="3" cy="4" r="1.2" fill="#fff" opacity="0.85" />
+              <circle cx="11" cy="3" r="0.8" fill="#ffe6f2" opacity="0.9" />
+              <circle cx="7" cy="10" r="1.4" fill="#fff7cc" opacity="0.8" />
+              <circle cx="14" cy="13" r="1" fill="#ffffff" opacity="0.75" />
+              <circle cx="2" cy="14" r="0.7" fill="#ffd6eb" opacity="0.85" />
+            </pattern>
+            <!-- Soft drop shadow for hand -->
+            <filter id="handShadow" x="-15%" y="-10%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#b66b85" flood-opacity="0.22" />
+            </filter>
+          </defs>
+
+          <!-- Delicate background halo -->
+          <circle cx="210" cy="265" r="175" fill="#fff0f5" opacity="0.85" />
+          <circle cx="210" cy="265" r="142" fill="#ffe3ee" opacity="0.55" />
+
+          <!-- Hand Silhouette -->
+          <g filter="url(#handShadow)">
+            <!-- Wrist & Palm & Fingers -->
+            <path d="
+              M 148 485
+              L 142 365
+              C 138 340, 122 315, 102 288
+              C 88 269, 76 248, 70 230
+              C 64 212, 78 198, 94 210
+              C 108 220, 122 246, 134 264
+              C 138 250, 135 200, 132 155
+              C 129 112, 133 88, 146 86
+              C 159 84, 165 108, 168 152
+              L 174 222
+              C 178 180, 182 115, 188 76
+              C 192 50, 206 48, 214 50
+              C 224 52, 226 78, 224 120
+              L 221 215
+              C 228 175, 236 112, 244 82
+              C 250 58, 265 58, 272 64
+              C 280 72, 276 105, 268 152
+              L 256 225
+              C 268 192, 282 142, 294 118
+              C 302 102, 316 104, 322 114
+              C 328 124, 318 158, 302 204
+              L 284 266
+              C 282 308, 274 345, 262 372
+              L 256 485
+              Z"
+              fill="url(#skinGrad)"
+              stroke="#e4a990"
+              stroke-width="1.5"
+            />
+            <!-- Subtle finger shading -->
+            <path d="M 168 165 Q 173 200 174 235" stroke="url(#skinShadow)" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M 222 150 Q 221 190 220 228" stroke="url(#skinShadow)" stroke-width="3" fill="none" stroke-linecap="round" />
+            <path d="M 263 165 Q 258 200 255 235" stroke="url(#skinShadow)" stroke-width="3" fill="none" stroke-linecap="round" />
+            <!-- Cute bracelet -->
+            <path d="M 143 418 Q 200 434 259 418" stroke="#e9a8b8" stroke-width="3" fill="none" stroke-dasharray="4 3" />
+            <circle cx="201" cy="426" r="5" fill="#fff" stroke="#d97b98" stroke-width="2" />
+          </g>
+
+          <!-- 5 Nails Group (dynamically styled by JS) -->
+          <g id="nailsGroup">
+            <!-- Thumb -->
+            <g class="nail-unit" data-finger="thumb" transform="translate(78, 212) rotate(-32)">
+              <path class="nail-base" d="M -9 0 C -9 -14, 9 -14, 9 0 L 8 14 C 5 18, -5 18, -8 14 Z" />
+              <path class="nail-tip hidden" d="M -8 -3 C -6 -13, 6 -13, 8 -3 Q 0 -6 -8 -3 Z" />
+              <path class="nail-glitter hidden" d="M -9 0 C -9 -14, 9 -14, 9 0 L 8 14 C 5 18, -5 18, -8 14 Z" />
+              <path class="nail-gloss" d="M -5 -4 C -4 -10, 0 -11, 2 -7 C 0 -5, -3 -2, -5 -4 Z" />
+            </g>
+
+            <!-- Index -->
+            <g class="nail-unit" data-finger="index" transform="translate(147, 94) rotate(-4)">
+              <path class="nail-base" d="M -9 0 C -9 -16, 9 -16, 9 0 L 8 15 C 5 19, -5 19, -8 15 Z" />
+              <path class="nail-tip hidden" d="M -8 -4 C -6 -15, 6 -15, 8 -4 Q 0 -7 -8 -4 Z" />
+              <path class="nail-glitter hidden" d="M -9 0 C -9 -16, 9 -16, 9 0 L 8 15 C 5 19, -5 19, -8 15 Z" />
+              <path class="nail-gloss" d="M -5 -5 C -4 -11, 0 -12, 2 -8 C 0 -6, -3 -3, -5 -5 Z" />
+            </g>
+
+            <!-- Middle -->
+            <g class="nail-unit" data-finger="middle" transform="translate(205, 58) rotate(2)">
+              <path class="nail-base" d="M -10 0 C -10 -18, 10 -18, 10 0 L 9 16 C 6 20, -6 20, -9 16 Z" />
+              <path class="nail-tip hidden" d="M -9 -5 C -7 -16, 7 -16, 9 -5 Q 0 -8 -9 -5 Z" />
+              <path class="nail-glitter hidden" d="M -10 0 C -10 -18, 10 -18, 10 0 L 9 16 C 6 20, -6 20, -9 16 Z" />
+              <path class="nail-gloss" d="M -5 -6 C -4 -13, 0 -14, 2 -9 C 0 -7, -3 -4, -5 -6 Z" />
+            </g>
+
+            <!-- Ring -->
+            <g class="nail-unit" data-finger="ring" transform="translate(259, 72) rotate(8)">
+              <path class="nail-base" d="M -9 0 C -9 -16, 9 -16, 9 0 L 8 15 C 5 19, -5 19, -8 15 Z" />
+              <path class="nail-tip hidden" d="M -8 -4 C -6 -15, 6 -15, 8 -4 Q 0 -7 -8 -4 Z" />
+              <path class="nail-glitter hidden" d="M -9 0 C -9 -16, 9 -16, 9 0 L 8 15 C 5 19, -5 19, -8 15 Z" />
+              <path class="nail-gloss" d="M -5 -5 C -4 -11, 0 -12, 2 -8 C 0 -6, -3 -3, -5 -5 Z" />
+            </g>
+
+            <!-- Pinky -->
+            <g class="nail-unit" data-finger="pinky" transform="translate(309, 120) rotate(18)">
+              <path class="nail-base" d="M -7.5 0 C -7.5 -13, 7.5 -13, 7.5 0 L 6.5 12 C 4 15, -4 15, -6.5 12 Z" />
+              <path class="nail-tip hidden" d="M -6.5 -3 C -5 -12, 5 -12, 6.5 -3 Q 0 -5.5 -6.5 -3 Z" />
+              <path class="nail-glitter hidden" d="M -7.5 0 C -7.5 -13, 7.5 -13, 7.5 0 L 6.5 12 C 4 15, -4 15, -6.5 12 Z" />
+              <path class="nail-gloss" d="M -4 -4 C -3 -9, 0 -10, 1.5 -6.5 C 0 -5, -2 -2, -4 -4 Z" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="selection-summary">
+        <div class="summary-pill">
+          <span>رنگ انتخابی:</span>
+          <strong id="selectedColorLabel">نچرال (طبیعی)</strong>
+        </div>
+        <div class="summary-pill">
+          <span>مدل و افکت:</span>
+          <strong id="selectedStyleLabel">ساده براق</strong>
+        </div>
+        <div class="summary-pill">
+          <span>فرم ناخن:</span>
+          <strong id="selectedShapeLabel">بادامی</strong>
+        </div>
+        <div class="summary-pill">
+          <span>جمع کل هزینه:</span>
+          <strong id="totalPriceLabel" style="color:var(--pink-600);font-size:0.95rem;">۰ تومان</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Nail Customizer & Booking Form -->
+    <section class="controls-column">
+      <!-- Step 1: Service & Nail Customizer -->
+      <div class="card customizer-card">
+        <div class="section-title">
+          <span class="step-num">۱</span>
+          <h3>نوع خدمات، رنگ و مدل ناخنت رو انتخاب کن</h3>
+        </div>
+
+        <details class="control-group accordion-group" open>
+          <summary class="control-label accordion-summary">خدمات دست (حداکثر ۱ مورد)</summary>
+          <div id="handServiceOptions" class="pill-grid accordion-body"></div>
+        </details>
+
+        <details class="control-group accordion-group">
+          <summary class="control-label accordion-summary">خدمات پا (اختیاری - حداکثر ۱ مورد)</summary>
+          <div id="footServiceOptions" class="pill-grid accordion-body"></div>
+        </details>
+
+        <details class="control-group accordion-group">
+          <summary class="control-label accordion-summary">رنگ لاک (حداکثر ۲ رنگ)</summary>
+          <div id="colorPalette" class="color-palette accordion-body"></div>
+        </details>
+
+        <details class="control-group accordion-group">
+          <summary class="control-label accordion-summary">مدل و طراحی</summary>
+          <div id="styleOptions" class="pill-grid accordion-body"></div>
+        </details>
+
+        <details class="control-group accordion-group">
+          <summary class="control-label accordion-summary">فرم ناخن</summary>
+          <div id="shapeOptions" class="pill-grid accordion-body"></div>
+        </details>
+
+        <details class="control-group accordion-group">
+          <summary class="control-label accordion-summary">قد ناخن</summary>
+          <div id="lengthOptions" class="pill-grid accordion-body"></div>
+        </details>
+      </div>
+
+      <!-- Step 2: Time Slot & Booking -->
+      <div class="card booking-card">
+        <div class="section-title">
+          <span class="step-num">۲</span>
+          <h3>وقت خالیت رو انتخاب و رزرو کن</h3>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">انتخاب روز</label>
+          <div id="daySelector" class="day-selector"></div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label">ساعت‌های خالی</label>
+          <div id="timeSlotsGrid" class="slots-grid"></div>
+        </div>
+
+        <form id="bookingForm" class="booking-form">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="clientName">نام و نام خانوادگی</label>
+              <input id="clientName" type="text" placeholder="مثلاً: سارا محمدی" required />
+            </div>
+            <div class="input-group">
+              <label for="clientPhone">شماره تماس</label>
+              <input id="clientPhone" type="tel" placeholder="09123456789" required />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="clientNote">توضیحات اضافه یا رنگ دلخواه برای نمونه کار (اختیاری)</label>
+            <input id="clientNote" type="text" placeholder="مثلاً: این طراحی رو با رنگ آبی و قرمز می‌خوام" />
+          </div>
+
+          <div class="input-group">
+            <label for="discountCodeInput">کد تخفیف (اختیاری)</label>
+            <div style="display:flex;gap:8px;">
+              <input id="discountCodeInput" type="text" placeholder="کد تخفیف را وارد کنید" style="flex:1;" />
+              <button id="applyDiscountBtn" class="btn-outline" type="button">اعمال</button>
+            </div>
+            <small id="discountStatusMsg" style="color:var(--pink-600);font-weight:700;"></small>
+          </div>
+
+          <div id="selectedDesignBanner" class="selected-design-banner hidden">
+            <span>طراحی انتخابی: <strong id="selectedDesignName"></strong></span>
+            <button id="clearDesignBtn" class="btn-ghost" type="button">حذف انتخاب</button>
+          </div>
+
+          <button id="submitBookingBtn" class="btn-primary" type="submit">
+            ثبت نهایی رزرو با همین مدل ناخن ✨
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Portfolio Section -->
+  <section class="portfolio-section">
+    <div class="card">
+      <div class="stage-header">
+        <div>
+          <span class="chip">گالری نمونه کارها</span>
+          <h2>نمونه کار مورد علاقت رو انتخاب کن</h2>
+        </div>
+      </div>
+      <div id="portfolioGrid" class="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <!-- Client Auth & Status Modal -->
+  <div id="clientModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-header">
+        <div>
+          <h2>پنل مشتری 🌸</h2>
+          <p id="clientModalSubtitle">برای پیگیری وضعیت تایید یا لغو نوبت‌ها وارد شو</p>
+        </div>
+        <button id="closeClientModal" class="btn-icon" type="button" aria-label="بستن">✕</button>
+      </div>
+
+      <!-- Auth View -->
+      <div id="clientAuthView">
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-auth-tab="loginForm" type="button">ورود</button>
+          <button class="tab-btn" data-auth-tab="registerForm" type="button">ثبت‌نام</button>
+        </div>
+
+        <form id="loginForm" class="booking-form" style="margin-top:0;">
+          <div class="input-group">
+            <label for="loginPhone">شماره تماس</label>
+            <input id="loginPhone" type="tel" placeholder="09123456789" required />
+          </div>
+          <div class="input-group">
+            <label for="loginPass">رمز عبور</label>
+            <input id="loginPass" type="password" placeholder="رمز عبور" required />
+          </div>
+          <button class="btn-primary" type="submit">ورود به پنل</button>
+        </form>
+
+        <form id="registerForm" class="booking-form hidden" style="margin-top:0;">
+          <div class="input-group">
+            <label for="regName">نام و نام خانوادگی</label>
+            <input id="regName" type="text" placeholder="مثلاً: سارا محمدی" required />
+          </div>
+          <div class="input-group">
+            <label for="regPhone">شماره تماس</label>
+            <input id="regPhone" type="tel" placeholder="09123456789" required />
+          </div>
+          <div class="input-group">
+            <label for="regPass">رمز عبور</label>
+            <input id="regPass" type="password" placeholder="حداقل ۴ کاراکتر" required />
+          </div>
+          <button class="btn-primary" type="submit">ثبت‌نام و ورود</button>
+        </form>
+      </div>
+
+      <!-- Logged-in Dashboard View -->
+      <div id="clientDashboardView" class="hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <span>خوش اومدی <strong id="loggedClientName"></strong> 💅</span>
+          <button id="clientLogoutBtn" class="btn-ghost" type="button">خروج</button>
+        </div>
+        <div id="clientBookingsList" class="bookings-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nail Artist Profile Modal (for clients) -->
+  <div id="artistProfileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:460px;text-align:center;">
+      <div class="modal-header" style="justify-content:flex-end;margin-bottom:4px;">
+        <button id="closeArtistProfileModal" class="btn-icon" type="button" aria-label="بستن">✕</button>
+      </div>
+      <div id="artistProfileAvatarWrap" style="width:96px;height:96px;border-radius:50%;margin:0 auto 12px;overflow:hidden;border:3px solid var(--pink-400);display:grid;place-items:center;background:var(--pink-50);font-size:2.4rem;">
+        👩‍🎨
+      </div>
+      <h2 id="profName" style="font-size:1.25rem;font-weight:800;">استودیو ناخن رُز</h2>
+      <p id="profBio" style="font-size:0.86rem;color:var(--text-muted);margin:6px 0 18px;"></p>
+
+      <div class="bookings-list" style="text-align:right;">
+        <a id="profInstaLink" href="#" target="_blank" class="booking-item" style="text-decoration:none;color:inherit;">
+          <span>📸 اینستاگرام: <strong id="profInstaText"></strong></span>
+          <span>↗</span>
+        </a>
+        <a id="profTeleLink" href="#" target="_blank" class="booking-item" style="text-decoration:none;color:inherit;">
+          <span>✈️ تلگرام: <strong id="profTeleText"></strong></span>
+          <span>↗</span>
+        </a>
+        <a id="profPhoneLink" href="#" class="booking-item" style="text-decoration:none;color:inherit;">
+          <span>📞 شماره تماس: <strong id="profPhoneText"></strong></span>
+          <span>↗</span>
+        </a>
+        <div class="booking-item">
+          <span>📍 آدرس سالن: <strong id="profAddressText"></strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Nail Artist Management Modal (same single page) -->
+  <div id="artistModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="artistModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="artistModalTitle">پنل مدیریت ناخن‌کار 💅</h2>
+          <p>مدیریت مشتری‌ها، تایید یا لغو رزروها و تنظیم ساعت‌های خالی</p>
+        </div>
+        <button id="closeArtistModal" class="btn-icon" type="button" aria-label="بستن">✕</button>
+      </div>
+
+      <div class="artist-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="statTotal">0</span>
+          <span class="stat-label">کل رزروها</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statPending">0</span>
+          <span class="stat-label">در انتظار تایید</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statConfirmed">0</span>
+          <span class="stat-label">تایید شده</span>
+        </div>
+      </div>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="bookingsTab" type="button">لیست مشتری‌ها و رزروها</button>
+        <button class="tab-btn" data-tab="slotsTab" type="button">مدیریت وقت‌های خالی</button>
+      </div>
+
+      <div id="bookingsTab" class="tab-content active">
+        <div id="bookingsList" class="bookings-list"></div>
+      </div>
+
+      <div id="slotsTab" class="tab-content">
+        <div class="slot-manager-controls">
+          <label for="manageDaySelect">روز مورد نظر:</label>
+          <select id="manageDaySelect"></select>
+          <input id="newSlotInput" type="text" placeholder="ساعت جدید (مثلاً 19:30)" />
+          <button id="addSlotBtn" class="btn-primary btn-sm" type="button">افزودن ساعت</button>
+        </div>
+        <div id="manageSlotsList" class="manage-slots-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=2"></script>
+</body>
+</html>
